@@ -20,6 +20,11 @@ export PROTON_ENABLE_WAYLAND=1
 # SSH Agent user service
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 
+# Android
+if [[ -z "$ANDROID_HOME" && -d "$HOME/Android/Sdk" ]]; then
+	export ANDROID_HOME="$HOME/Android/Sdk"
+fi
+
 # Path
 # Keep in sync with ~/.config/environment.d/10-path.conf
 export PATH="$HOME/.local/bin:$PATH"
